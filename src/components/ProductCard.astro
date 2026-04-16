@@ -1,0 +1,44 @@
+---
+export interface Props {
+  name: string;
+  category: string;
+  price: number;
+  image: string;
+  badge?: string;
+  href?: string;
+}
+
+const { name, category, price, image, badge, href = '/shop' } = Astro.props;
+const formattedPrice = `£${price.toFixed(2)}`;
+---
+
+<article class="card-product">
+  <!-- Image container -->
+  <div class="relative aspect-[3/4] overflow-hidden bg-brand-gray-light">
+    <img
+      src={image}
+      alt={name}
+      class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
+      loading="lazy"
+    />
+    <!-- Overlay on hover -->
+    <div class="absolute inset-0 bg-brand-black/0 group-hover:bg-brand-black/30 transition-all duration-300 flex items-end justify-center pb-6 opacity-0 group-hover:opacity-100">
+      <a href={href} class="btn-primary text-xs px-6 py-2.5 translate-y-4 group-hover:translate-y-0 transition-transform duration-300">
+        View Product
+      </a>
+    </div>
+    <!-- Badge -->
+    {badge && (
+      <span class="absolute top-3 left-3 bg-brand-green text-brand-black font-body font-bold text-[10px] tracking-widest uppercase px-2.5 py-1">
+        {badge}
+      </span>
+    )}
+  </div>
+
+  <!-- Info -->
+  <div class="p-4">
+    <p class="text-white/40 font-mono text-[10px] tracking-widest uppercase mb-1">{category}</p>
+    <h3 class="text-white font-body font-medium text-sm leading-tight">{name}</h3>
+    <p class="text-brand-green font-body font-bold text-sm mt-1.5">{formattedPrice}</p>
+  </div>
+</article>

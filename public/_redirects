@@ -1,0 +1,7 @@
+# Cloudflare Pages redirects
+
+# www → apex redirect (handled by Cloudflare DNS, but belt-and-braces)
+# https://www.abdedas.com/* → https://abdedas.com/:splat 301
+
+# Custom 404 fallback — static files are served first by CF Pages
+/* /404.html 404

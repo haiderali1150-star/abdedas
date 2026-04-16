@@ -1,0 +1,45 @@
+---
+---
+
+<section class="bg-brand-gray-mid py-20 px-6 relative overflow-hidden">
+  <!-- Decorative line -->
+  <div class="absolute top-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-brand-green to-transparent"></div>
+  <div class="absolute bottom-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-brand-blue to-transparent"></div>
+
+  <div class="mx-auto max-w-2xl text-center">
+    <p class="section-label">Stay in the loop</p>
+    <h2 class="font-display text-white text-5xl sm:text-7xl leading-none tracking-wide uppercase mb-4">
+      Drop Ready.
+    </h2>
+    <p class="text-white/50 font-body text-base mb-8">
+      New collections. Exclusive drops. Members-only deals.<br />
+      Be first. Always.
+    </p>
+    <form class="flex flex-col sm:flex-row gap-3 max-w-md mx-auto" id="newsletter-form">
+      <input
+        type="email"
+        name="email"
+        placeholder="Your email address"
+        required
+        class="flex-1 bg-brand-black border border-white/10 px-5 py-4 text-white text-sm font-body placeholder:text-white/20 focus:outline-none focus:border-brand-green transition-colors duration-200"
+      />
+      <button type="submit" class="btn-primary whitespace-nowrap">
+        Join the Drop
+      </button>
+    </form>
+    <p class="mt-4 text-white/20 font-body text-xs">No spam. Unsubscribe any time. UK-based.</p>
+  </div>
+</section>
+
+<script>
+  const form = document.getElementById('newsletter-form') as HTMLFormElement;
+  form?.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const btn = form.querySelector('button[type="submit"]') as HTMLButtonElement;
+    if (btn) {
+      btn.textContent = 'You\'re in! 🎯';
+      btn.disabled = true;
+      btn.classList.add('opacity-70');
+    }
+  });
+</script>

@@ -1,0 +1,115 @@
+---
+const navLinks = [
+  { label: 'Shop', href: '/shop' },
+  { label: 'Lookbook', href: '/lookbook' },
+  { label: 'Journal', href: '/blog' },
+  { label: 'About', href: '/about' },
+  { label: 'Contact', href: '/contact' },
+];
+
+const currentPath = Astro.url.pathname;
+---
+
+<header id="navbar" class="fixed top-0 left-0 right-0 z-50 transition-all duration-300" data-scrolled="false">
+  <div class="mx-auto max-w-[1400px] px-6 lg:px-10">
+    <nav class="flex items-center justify-between h-16 lg:h-20">
+
+      <!-- Logo -->
+      <a href="/" class="flex items-center gap-2 group">
+        <span class="font-display text-2xl lg:text-3xl text-white tracking-widest2 group-hover:text-brand-green transition-colors duration-200">
+          ABDEDAS
+        </span>
+        <span class="hidden sm:block w-1.5 h-1.5 rounded-full bg-brand-green group-hover:bg-brand-blue transition-colors duration-200"></span>
+      </a>
+
+      <!-- Desktop Nav -->
+      <ul class="hidden lg:flex items-center gap-10">
+        {navLinks.map(link => (
+          <li>
+            <a
+              href={link.href}
+              class:list={[
+                'font-body font-medium text-sm tracking-widest uppercase transition-all duration-200 relative group',
+                currentPath === link.href
+                  ? 'text-brand-green'
+                  : 'text-white/70 hover:text-white'
+              ]}
+            >
+              {link.label}
+              <span class:list={[
+                'absolute -bottom-1 left-0 h-px bg-brand-green transition-all duration-200',
+                currentPath === link.href ? 'w-full' : 'w-0 group-hover:w-full'
+              ]}></span>
+            </a>
+          </li>
+        ))}
+      </ul>
+
+      <!-- Right actions -->
+      <div class="flex items-center gap-4">
+        <a href="/shop" class="hidden lg:inline-flex btn-primary text-xs px-6 py-2.5">
+          Shop Now
+        </a>
+        <!-- Mobile menu toggle -->
+        <button id="menu-toggle" class="lg:hidden flex flex-col gap-1.5 p-2 group" aria-label="Toggle menu">
+          <span class="block w-6 h-px bg-white transition-all duration-200 group-hover:bg-brand-green" id="bar1"></span>
+          <span class="block w-6 h-px bg-white transition-all duration-200 group-hover:bg-brand-green" id="bar2"></span>
+          <span class="block w-4 h-px bg-white transition-all duration-200 group-hover:bg-brand-green group-hover:w-6" id="bar3"></span>
+        </button>
+      </div>
+    </nav>
+  </div>
+
+  <!-- Mobile menu -->
+  <div id="mobile-menu" class="hidden lg:hidden bg-brand-black/95 backdrop-blur-md border-t border-white/5">
+    <div class="px-6 py-6 flex flex-col gap-5">
+      {navLinks.map(link => (
+        <a
+          href={link.href}
+          class="font-display text-3xl text-white tracking-widest uppercase hover:text-brand-green transition-colors duration-200"
+        >
+          {link.label}
+        </a>
+      ))}
+      <a href="/shop" class="btn-primary mt-2 text-center">Shop Now</a>
+    </div>
+  </div>
+</header>
+
+<script>
+  const navbar = document.getElementById('navbar');
+  const menuToggle = document.getElementById('menu-toggle');
+  const mobileMenu = document.getElementById('mobile-menu');
+  const bar1 = document.getElementById('bar1');
+  const bar2 = document.getElementById('bar2');
+  const bar3 = document.getElementById('bar3');
+
+  // Scroll effect
+  window.addEventListener('scroll', () => {
+    if (window.scrollY > 50) {
+      navbar?.classList.add('bg-brand-black/90', 'backdrop-blur-md', 'border-b', 'border-white/5');
+    } else {
+      navbar?.classList.remove('bg-brand-black/90', 'backdrop-blur-md', 'border-b', 'border-white/5');
+    }
+  });
+
+  // Mobile menu toggle
+  let isOpen = false;
+  menuToggle?.addEventListener('click', () => {
+    isOpen = !isOpen;
+    mobileMenu?.classList.toggle('hidden', !isOpen);
+    if (bar1 && bar2 && bar3) {
+      if (isOpen) {
+        bar1.style.transform = 'rotate(45deg) translate(4px, 4px)';
+        bar2.style.opacity = '0';
+        bar3.style.transform = 'rotate(-45deg) translate(4px, -4px)';
+        bar3.style.width = '24px';
+      } else {
+        bar1.style.transform = '';
+        bar2.style.opacity = '';
+        bar3.style.transform = '';
+        bar3.style.width = '';
+      }
+    }
+  });
+</script>

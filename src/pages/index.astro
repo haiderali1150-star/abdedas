@@ -1,0 +1,249 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import ProductCard from '../components/ProductCard.astro';
+import CTASection from '../components/CTASection.astro';
+import NewsletterSection from '../components/NewsletterSection.astro';
+import MarqueeBar from '../components/MarqueeBar.astro';
+import Testimonials from '../components/Testimonials.astro';
+import { posts } from '../data/blog';
+
+const featuredProducts = [
+  { name: 'Velocity Performance Tee', category: 'Performance T-Shirts', price: 28, image: '/images/product-tee-1.webp', badge: 'Best Seller' },
+  { name: 'Apex Training Hoodie', category: 'Hoodies', price: 55, image: '/images/product-hoodie-1.webp', badge: 'New Drop' },
+  { name: 'Sprint Joggers', category: 'Joggers', price: 46, image: '/images/product-jogger-1.webp' },
+  { name: 'Edge Tracksuit', category: 'Tracksuits', price: 98, image: '/images/product-tracksuit-1.webp', badge: 'Featured' },
+];
+
+const collections = [
+  { label: 'Performance', title: 'Built to Move', desc: 'Training gear engineered for peak performance.', image: '/images/collection-performance.webp', href: '/shop#tees' },
+  { label: 'Street', title: 'Live in It', desc: 'Streetwear-ready looks that never slow you down.', image: '/images/collection-street.webp', href: '/shop#hoodies' },
+  { label: 'Sets', title: 'Full Fit', desc: 'Matching tracksuits and sets for the full look.', image: '/images/collection-sets.webp', href: '/shop#tracksuits' },
+];
+---
+
+<BaseLayout title="Home — Just Be Straight">
+
+  <!-- HERO -->
+  <section class="relative min-h-screen flex items-end overflow-hidden bg-brand-black">
+    <div class="absolute inset-0">
+      <img
+        src="/images/hero-main.webp"
+        alt="ABDEDAS Hero"
+        class="w-full h-full object-cover object-top"
+      />
+      <div class="absolute inset-0 bg-gradient-to-t from-brand-black via-brand-black/40 to-transparent"></div>
+      <div class="absolute inset-0 bg-gradient-to-r from-brand-black/80 via-transparent to-transparent"></div>
+    </div>
+
+    <div class="relative z-10 mx-auto max-w-[1400px] w-full px-6 lg:px-10 pb-20 pt-36">
+      <div class="max-w-3xl">
+        <div class="flex items-center gap-3 mb-6">
+          <span class="w-8 h-px bg-brand-green"></span>
+          <p class="section-label m-0">New Season 2025</p>
+        </div>
+        <h1 class="font-display text-white uppercase leading-none">
+          <span class="block text-7xl sm:text-9xl lg:text-[11rem] tracking-wide">JUST BE</span>
+          <span class="block text-7xl sm:text-9xl lg:text-[11rem] tracking-wide gradient-text">STRAIGHT.</span>
+        </h1>
+        <p class="mt-6 text-white/60 font-body text-lg max-w-md leading-relaxed">
+          Premium sportswear for the next generation. Engineered for movement. Designed for the streets.
+        </p>
+        <div class="mt-8 flex flex-wrap gap-4">
+          <a href="/shop" class="btn-primary text-sm px-10 py-4">Shop New Season</a>
+          <a href="/lookbook" class="btn-ghost text-sm px-10 py-4">View Lookbook</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="absolute bottom-6 right-10 hidden lg:flex flex-col items-center gap-3 z-10">
+      <div class="w-px h-12 bg-gradient-to-b from-brand-green to-transparent"></div>
+    </div>
+
+    <div class="absolute top-28 right-10 hidden lg:block z-10 text-right">
+      <p class="font-display text-white/10 text-7xl tracking-widest2 uppercase leading-none">SS</p>
+      <p class="font-display text-white/10 text-7xl tracking-widest2 uppercase leading-none">25</p>
+    </div>
+  </section>
+
+  <!-- MARQUEE -->
+  <MarqueeBar />
+
+  <!-- FEATURED COLLECTIONS -->
+  <section class="py-24 px-6 bg-brand-black">
+    <div class="mx-auto max-w-[1400px]">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-12">
+        <div>
+          <p class="section-label">Collections</p>
+          <h2 class="font-display text-white text-5xl sm:text-7xl tracking-wide uppercase leading-none">
+            Explore the<br />
+            <span class="gradient-text">Range</span>
+          </h2>
+        </div>
+        <a href="/shop" class="btn-outline text-xs self-start sm:self-auto">View All</a>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-4">
+        {collections.map((col, i) => (
+          <a href={col.href} class:list={[
+            'group relative overflow-hidden',
+            i === 0 ? 'lg:row-span-2 aspect-[3/4] lg:aspect-auto' : 'aspect-[4/3]'
+          ]}>
+            <img src={col.image} alt={col.title} class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" />
+            <div class="absolute inset-0 bg-gradient-to-t from-brand-black via-brand-black/20 to-transparent"></div>
+            <div class="absolute bottom-0 left-0 p-6">
+              <p class="text-brand-green font-mono text-xs tracking-widest uppercase mb-1">{col.label}</p>
+              <h3 class="font-display text-white text-3xl lg:text-4xl tracking-wide uppercase leading-tight">{col.title}</h3>
+              <p class="text-white/50 font-body text-sm mt-1">{col.desc}</p>
+              <span class="mt-3 inline-flex items-center gap-2 text-brand-green font-body font-bold text-xs tracking-widest uppercase group-hover:gap-4 transition-all duration-200">
+                Shop Now
+                <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3" />
+                </svg>
+              </span>
+            </div>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- STATS BAR -->
+  <section class="border-y border-white/5 bg-brand-gray-dark py-10 px-6">
+    <div class="mx-auto max-w-[1400px] grid grid-cols-2 lg:grid-cols-4 gap-8 text-center">
+      {[
+        { num: '10K+', label: 'Customers' },
+        { num: '5★', label: 'Avg Rating' },
+        { num: 'UK Made', label: 'Designed In' },
+        { num: '48hr', label: 'Fast Dispatch' },
+      ].map(stat => (
+        <div>
+          <p class="font-display text-brand-green text-4xl lg:text-5xl tracking-wide">{stat.num}</p>
+          <p class="font-mono text-white/30 text-xs tracking-widest uppercase mt-1">{stat.label}</p>
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <!-- BEST SELLERS -->
+  <section class="py-24 px-6 bg-brand-black">
+    <div class="mx-auto max-w-[1400px]">
+      <div class="text-center mb-12">
+        <p class="section-label">Best Sellers</p>
+        <h2 class="font-display text-white text-5xl sm:text-7xl tracking-wide uppercase leading-none">
+          The Straight <span class="gradient-text">Picks</span>
+        </h2>
+      </div>
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 lg:gap-6">
+        {featuredProducts.map(product => (
+          <ProductCard
+            name={product.name}
+            category={product.category}
+            price={product.price}
+            image={product.image}
+            badge={product.badge}
+          />
+        ))}
+      </div>
+      <div class="text-center mt-12">
+        <a href="/shop" class="btn-outline text-sm px-12">See Full Collection</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- TESTIMONIALS -->
+  <Testimonials />
+
+  <!-- LIFESTYLE SPLIT -->
+  <section class="bg-brand-gray-mid py-24 px-6 relative overflow-hidden">
+    <div class="mx-auto max-w-[1400px]">
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+        <div>
+          <p class="section-label">The Movement</p>
+          <h2 class="font-display text-white text-5xl sm:text-7xl lg:text-8xl tracking-wide uppercase leading-none">
+            Train.<br />
+            <span class="text-brand-green">Move.</span><br />
+            Repeat.
+          </h2>
+          <p class="mt-6 text-white/50 font-body text-base leading-relaxed max-w-md">
+            ABDEDAS is built for young people who never stop. Whether you're in the gym,
+            on the pitch, or running the streets — wear it straight.
+          </p>
+          <div class="mt-8 flex flex-wrap gap-4">
+            <a href="/about" class="btn-outline text-sm">Our Story</a>
+            <a href="/lookbook" class="btn-ghost text-sm">See the Looks</a>
+          </div>
+        </div>
+        <div class="relative">
+          <div class="aspect-[4/5] overflow-hidden">
+            <img src="/images/lifestyle-main.webp" alt="ABDEDAS lifestyle" class="w-full h-full object-cover" />
+          </div>
+          <div class="absolute -bottom-4 -left-4 w-24 h-24 border-2 border-brand-green opacity-30"></div>
+          <div class="absolute -top-4 -right-4 w-16 h-16 border border-brand-blue opacity-20"></div>
+          <div class="absolute bottom-8 right-0 translate-x-4 bg-brand-green px-5 py-4 hidden lg:block">
+            <p class="font-display text-brand-black text-2xl tracking-wide leading-none">SS25</p>
+            <p class="font-mono text-brand-black/60 text-[10px] tracking-widest uppercase mt-0.5">Collection</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROMO BANNER -->
+  <section class="relative overflow-hidden bg-brand-black py-16 px-6">
+    <div class="absolute inset-0 opacity-10">
+      <div class="absolute -top-20 -left-20 w-80 h-80 rounded-full bg-brand-green blur-[100px]"></div>
+      <div class="absolute -bottom-20 -right-20 w-80 h-80 rounded-full bg-brand-blue blur-[100px]"></div>
+    </div>
+    <div class="relative mx-auto max-w-[1400px]">
+      <div class="border border-brand-green/30 p-8 lg:p-12 flex flex-col lg:flex-row items-center justify-between gap-8">
+        <div>
+          <div class="flex items-center gap-2 mb-3">
+            <span class="bg-brand-green text-brand-black text-[10px] font-bold font-mono tracking-widest uppercase px-2.5 py-1">Limited</span>
+            <span class="text-white/40 font-mono text-xs">New Season Drop</span>
+          </div>
+          <h3 class="font-display text-white text-4xl sm:text-6xl tracking-wide uppercase leading-none">
+            First 200 Orders<br />
+            <span class="text-brand-green">Get Free Delivery</span>
+          </h3>
+        </div>
+        <a href="/shop" class="btn-primary text-sm px-10 py-4 flex-shrink-0">Claim Now</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- BLOG PREVIEW -->
+  <section class="py-24 px-6 bg-brand-black border-t border-white/5">
+    <div class="mx-auto max-w-[1400px]">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-12">
+        <div>
+          <p class="section-label">The Journal</p>
+          <h2 class="font-display text-white text-5xl sm:text-7xl tracking-wide uppercase leading-none">
+            Straight <span class="gradient-text">Reads.</span>
+          </h2>
+        </div>
+        <a href="/blog" class="btn-outline text-xs self-start sm:self-auto">All Articles</a>
+      </div>
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-5">
+        {posts.slice(0, 3).map((post, i) => (
+          <a href={`/blog/${post.slug}`} class:list={['group bg-brand-gray-mid hover:bg-brand-gray-light transition-colors duration-200 overflow-hidden', i === 0 && 'sm:col-span-1']}>
+            <div class="aspect-[16/10] overflow-hidden relative">
+              <img src={post.image} alt={post.title} class="w-full h-full object-cover group-hover:scale-[1.04] transition-transform duration-700" loading="lazy" />
+              <span class="absolute top-3 left-3 bg-brand-black/70 backdrop-blur-sm text-brand-green font-mono text-[10px] tracking-widest uppercase px-2.5 py-1">{post.category}</span>
+            </div>
+            <div class="p-5">
+              <p class="text-white/25 font-mono text-[10px] mb-2">{post.readTime}</p>
+              <h3 class="font-display text-white text-xl tracking-wide uppercase leading-tight group-hover:text-brand-green transition-colors">{post.title}</h3>
+            </div>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- NEWSLETTER -->
+  <NewsletterSection />
+
+  <!-- MARQUEE DARK -->
+  <MarqueeBar variant="dark" items={['ABDEDAS', '2025 Season', 'Just Be Straight', 'UK Sportswear', 'Performance Wear', 'Born Ready']} />
+
+</BaseLayout>

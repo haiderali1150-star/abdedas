@@ -1,0 +1,158 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { posts } from '../../data/blog';
+
+export function getStaticPaths() {
+  return posts.map(post => ({
+    params: { slug: post.slug },
+    props: { post },
+  }));
+}
+
+const { post } = Astro.props;
+
+function formatDate(d: string) {
+  return new Date(d).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
+}
+
+const related = posts.filter(p => p.slug !== post.slug && p.category === post.category).slice(0, 2);
+const others = posts.filter(p => p.slug !== post.slug).slice(0, 2);
+const relatedPosts = related.length > 0 ? related : others;
+---
+
+<BaseLayout title={post.title} description={post.excerpt}>
+
+  <!-- HERO -->
+  <section class="relative pt-36 pb-0 bg-brand-black overflow-hidden">
+    <div class="mx-auto max-w-[1400px] px-6 lg:px-10 pb-10">
+      <!-- Meta -->
+      <div class="flex flex-wrap items-center gap-3 mb-6">
+        <a href="/blog" class="text-white/30 hover:text-brand-green font-mono text-xs tracking-widest uppercase transition-colors flex items-center gap-1.5">
+          <svg class="w-3 h-3" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"/>
+          </svg>
+          Journal
+        </a>
+        <span class="text-white/10">/</span>
+        <span class="text-brand-green font-mono text-xs tracking-widest uppercase">{post.category}</span>
+      </div>
+
+      <h1 class="font-display text-white text-5xl sm:text-7xl lg:text-8xl tracking-wide uppercase leading-none max-w-5xl">
+        {post.title}
+      </h1>
+
+      <div class="flex flex-wrap items-center gap-5 mt-6">
+        <div class="flex items-center gap-2">
+          <div class="w-8 h-8 rounded-full bg-gradient-brand flex items-center justify-center font-display text-brand-black text-xs">AB</div>
+          <span class="text-white/50 font-body text-sm">ABDEDAS Journal</span>
+        </div>
+        <span class="text-white/20">·</span>
+        <span class="text-white/30 font-mono text-xs">{formatDate(post.date)}</span>
+        <span class="text-white/20">·</span>
+        <span class="text-white/30 font-mono text-xs">{post.readTime}</span>
+      </div>
+    </div>
+
+    <!-- Hero image -->
+    <div class="relative aspect-[21/9] overflow-hidden">
+      <img
+        src={post.image}
+        alt={post.title}
+        class="w-full h-full object-cover"
+      />
+      <div class="absolute inset-0 bg-gradient-to-t from-brand-black via-transparent to-transparent opacity-70"></div>
+    </div>
+  </section>
+
+  <!-- ARTICLE BODY -->
+  <section class="py-16 px-6 bg-brand-black">
+    <div class="mx-auto max-w-[1400px]">
+      <div class="grid grid-cols-1 lg:grid-cols-[1fr_3fr] gap-12">
+
+        <!-- Sidebar -->
+        <aside class="hidden lg:block">
+          <div class="sticky top-28 space-y-6">
+            <div class="p-5 border border-white/5 bg-brand-gray-mid">
+              <p class="font-mono text-white/25 text-[10px] tracking-widest uppercase mb-3">Category</p>
+              <span class="text-brand-green font-body font-medium text-sm">{post.category}</span>
+            </div>
+            <div class="p-5 border border-white/5 bg-brand-gray-mid">
+              <p class="font-mono text-white/25 text-[10px] tracking-widest uppercase mb-3">Published</p>
+              <span class="text-white font-body text-sm">{formatDate(post.date)}</span>
+            </div>
+            <div class="p-5 border border-white/5 bg-brand-gray-mid">
+              <p class="font-mono text-white/25 text-[10px] tracking-widest uppercase mb-3">Read Time</p>
+              <span class="text-white font-body text-sm">{post.readTime}</span>
+            </div>
+            <a href="/shop" class="btn-primary w-full text-xs text-center block mt-4">Shop the Gear</a>
+          </div>
+        </aside>
+
+        <!-- Content -->
+        <article class="blog-content max-w-2xl">
+          <p class="text-white/60 font-body text-xl leading-relaxed mb-8 border-l-2 border-brand-green pl-5">
+            {post.excerpt}
+          </p>
+          <div set:html={post.content} />
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- RELATED POSTS -->
+  <section class="py-16 px-6 bg-brand-gray-mid border-t border-white/5">
+    <div class="mx-auto max-w-[1400px]">
+      <h2 class="font-display text-white text-3xl sm:text-4xl tracking-wide uppercase mb-8">
+        More <span class="gradient-text">Articles</span>
+      </h2>
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+        {relatedPosts.map(p => (
+          <a href={`/blog/${p.slug}`} class="group flex gap-5 bg-brand-gray-light hover:bg-brand-gray-mid transition-colors duration-200 overflow-hidden p-4">
+            <div class="w-24 h-24 flex-shrink-0 overflow-hidden">
+              <img src={p.image} alt={p.title} class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" loading="lazy" />
+            </div>
+            <div class="flex-1 min-w-0">
+              <span class="text-brand-green font-mono text-[10px] tracking-widest uppercase">{p.category}</span>
+              <h3 class="font-display text-white text-lg tracking-wide uppercase leading-tight mt-1 group-hover:text-brand-green transition-colors line-clamp-2">{p.title}</h3>
+              <span class="text-white/25 font-mono text-[10px] mt-1 block">{p.readTime}</span>
+            </div>
+          </a>
+        ))}
+      </div>
+      <div class="mt-8 text-center">
+        <a href="/blog" class="btn-outline text-xs px-10">Back to Journal</a>
+      </div>
+    </div>
+  </section>
+
+</BaseLayout>
+
+<style>
+  .blog-content :global(h2) {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 2rem;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    color: white;
+    margin-top: 2.5rem;
+    margin-bottom: 1rem;
+    line-height: 1;
+  }
+
+  .blog-content :global(p) {
+    color: rgba(255,255,255,0.55);
+    font-size: 1rem;
+    line-height: 1.8;
+    margin-bottom: 1.25rem;
+  }
+
+  .blog-content :global(strong) {
+    color: #00FF87;
+    font-weight: 700;
+  }
+
+  .blog-content :global(em) {
+    color: rgba(255,255,255,0.8);
+    font-style: italic;
+  }
+</style>

@@ -1,0 +1,191 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import MarqueeBar from '../components/MarqueeBar.astro';
+import CTASection from '../components/CTASection.astro';
+
+const chapters = [
+  {
+    id: 'gym',
+    label: 'Chapter 01',
+    title: 'Gym Season',
+    sub: 'Iron. Sweat. Repeat.',
+    desc: 'Built for the grind. These looks thrive under pressure — tight cuts, moisture-wicking fabrics, and colours that hit hard under gym lights.',
+    image: '/images/lookbook-gym-1.webp',
+    imageAlt: '/images/lookbook-gym-2.webp',
+    products: ['Velocity Performance Tee — £28', 'Sprint Joggers — £46', 'Strike Training Shorts — £28'],
+    accent: 'green',
+  },
+  {
+    id: 'street',
+    label: 'Chapter 02',
+    title: 'Street Ready',
+    sub: 'Own the pavement.',
+    desc: 'From after-training to after-hours. Oversized fits, clean colourways, and that ABDEDAS energy that carries everywhere you go.',
+    image: '/images/lookbook-street-1.webp',
+    imageAlt: '/images/lookbook-street-2.webp',
+    products: ['Oversized Street Hoodie — £68', 'Tapered Fit Joggers — £52', 'Core Mesh Training Tee — £32'],
+    accent: 'blue',
+  },
+  {
+    id: 'training',
+    label: 'Chapter 03',
+    title: 'Training Mode',
+    sub: 'No days off.',
+    desc: 'Push harder. Run faster. Go further. Training wear that keeps up with your ambition — designed for performance, worn like a uniform.',
+    image: '/images/lookbook-training-1.webp',
+    imageAlt: '/images/lookbook-training-2.webp',
+    products: ['Edge Full Tracksuit — £98', 'Flux Lightweight Tee — £34', 'Speed 5" Shorts — £32'],
+    accent: 'green',
+  },
+  {
+    id: 'everyday',
+    label: 'Chapter 04',
+    title: 'Every Day',
+    sub: 'From morning to midnight.',
+    desc: 'The everyday fits. Comfortable enough for the sofa, sharp enough for the streets. ABDEDAS isn\'t just sportswear — it\'s a lifestyle.',
+    image: '/images/lookbook-everyday-1.webp',
+    imageAlt: '/images/lookbook-everyday-2.webp',
+    products: ['Block Zip-Up Hoodie — £62', 'Straight Set Tracksuit — £112', 'Strike Longline Tee — £26'],
+    accent: 'blue',
+  },
+];
+---
+
+<BaseLayout title="Lookbook — SS25 Campaign" description="ABDEDAS SS25 Lookbook — gym, street, training and everyday sportswear for young adults.">
+
+  <!-- HEADER -->
+  <section class="relative pt-36 pb-0 px-6 bg-brand-black overflow-hidden">
+    <div class="mx-auto max-w-[1400px]">
+      <p class="section-label">SS25 Campaign</p>
+      <h1 class="font-display text-white text-7xl sm:text-9xl lg:text-[10rem] tracking-wide uppercase leading-none">
+        Look<span class="gradient-text">book</span>
+      </h1>
+      <p class="mt-4 text-white/40 font-body text-lg max-w-xl mb-16">
+        Four chapters. One season. Straight looks for every version of your day.
+      </p>
+    </div>
+
+    <!-- Full-bleed hero image -->
+    <div class="relative aspect-[16/7] overflow-hidden">
+      <img src="/images/lookbook-hero.webp" alt="ABDEDAS Lookbook SS25" class="w-full h-full object-cover" />
+      <div class="absolute inset-0 bg-gradient-to-t from-brand-black to-transparent opacity-60"></div>
+      <div class="absolute bottom-8 left-6 lg:left-10">
+        <p class="font-mono text-brand-green text-xs tracking-widest uppercase">ABDEDAS</p>
+        <p class="font-display text-white text-4xl sm:text-6xl tracking-wide uppercase mt-1">Spring / Summer 25</p>
+      </div>
+    </div>
+  </section>
+
+  <MarqueeBar items={['Chapter 01 — Gym Season', 'Chapter 02 — Street Ready', 'Chapter 03 — Training Mode', 'Chapter 04 — Every Day']} />
+
+  <!-- CHAPTERS -->
+  {chapters.map((chapter, i) => (
+    <section id={chapter.id} class:list={[
+      'py-24 px-6',
+      i % 2 === 0 ? 'bg-brand-black' : 'bg-brand-gray-mid'
+    ]}>
+      <div class="mx-auto max-w-[1400px]">
+
+        <!-- Chapter header -->
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-12">
+          <div>
+            <p class:list={['font-mono text-xs tracking-widest uppercase mb-2', chapter.accent === 'green' ? 'text-brand-green' : 'text-brand-blue']}>
+              {chapter.label}
+            </p>
+            <h2 class="font-display text-white text-5xl sm:text-7xl tracking-wide uppercase leading-none">
+              {chapter.title}
+            </h2>
+            <p class:list={['font-display text-2xl tracking-wide uppercase mt-1', chapter.accent === 'green' ? 'text-brand-green' : 'text-brand-blue']}>
+              {chapter.sub}
+            </p>
+          </div>
+          <p class="text-white/40 font-body text-sm max-w-xs leading-relaxed">{chapter.desc}</p>
+        </div>
+
+        <!-- Editorial grid -->
+        <div class:list={[
+          'grid gap-4',
+          i % 2 === 0
+            ? 'grid-cols-1 lg:grid-cols-[2fr_1fr]'
+            : 'grid-cols-1 lg:grid-cols-[1fr_2fr]'
+        ]}>
+          <!-- Main image -->
+          <div class:list={[
+            'relative overflow-hidden group',
+            i % 2 !== 0 && 'lg:order-2'
+          ]}>
+            <div class="aspect-[3/4] sm:aspect-[4/5]">
+              <img
+                src={chapter.image}
+                alt={`${chapter.title} main look`}
+                class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-[1.03]"
+              />
+            </div>
+            <div class="absolute bottom-0 left-0 right-0 p-6 bg-gradient-to-t from-brand-black/80 to-transparent">
+              <p class="font-mono text-white/50 text-[10px] tracking-widest uppercase">Featured Look</p>
+              <p class="font-display text-white text-2xl tracking-wide uppercase mt-1">{chapter.title}</p>
+            </div>
+          </div>
+
+          <!-- Side content -->
+          <div class:list={[
+            'flex flex-col gap-4',
+            i % 2 !== 0 && 'lg:order-1'
+          ]}>
+            <!-- Secondary image -->
+            <div class="relative overflow-hidden group flex-1">
+              <div class="aspect-[4/3] sm:aspect-auto h-full min-h-[300px]">
+                <img
+                  src={chapter.imageAlt}
+                  alt={`${chapter.title} detail`}
+                  class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-[1.03]"
+                />
+              </div>
+            </div>
+
+            <!-- Products card -->
+            <div class="bg-brand-gray-mid lg:bg-brand-gray-light p-6 border border-white/5">
+              <p class="font-mono text-white/30 text-[10px] tracking-widest uppercase mb-4">Worn In This Chapter</p>
+              <ul class="space-y-3">
+                {chapter.products.map(p => (
+                  <li class="flex items-center justify-between gap-4">
+                    <span class="text-white font-body text-sm">{p.split(' — ')[0]}</span>
+                    <span class:list={['font-body font-bold text-sm flex-shrink-0', chapter.accent === 'green' ? 'text-brand-green' : 'text-brand-blue']}>
+                      {p.split(' — ')[1]}
+                    </span>
+                  </li>
+                ))}
+              </ul>
+              <a href="/shop" class="btn-outline text-xs mt-5 block text-center">Shop This Chapter</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  ))}
+
+  <!-- CAMPAIGN CLOSING -->
+  <section class="py-24 px-6 bg-brand-black relative overflow-hidden">
+    <div class="absolute inset-0 opacity-10">
+      <div class="absolute top-0 left-1/4 w-96 h-96 rounded-full bg-brand-green blur-[150px]"></div>
+      <div class="absolute bottom-0 right-1/4 w-96 h-96 rounded-full bg-brand-blue blur-[150px]"></div>
+    </div>
+    <div class="relative mx-auto max-w-[1400px] text-center">
+      <p class="section-label">End of Lookbook</p>
+      <h2 class="font-display text-white text-6xl sm:text-9xl tracking-wide uppercase leading-none">
+        Just Be<br />
+        <span class="gradient-text">Straight.</span>
+      </h2>
+      <p class="mt-6 text-white/40 font-body text-lg max-w-lg mx-auto">
+        The full SS25 collection is live. Shop the looks. Wear them straight.
+      </p>
+      <div class="mt-10 flex justify-center gap-4 flex-wrap">
+        <a href="/shop" class="btn-primary text-sm px-12 py-4">Shop SS25</a>
+        <a href="/contact" class="btn-ghost text-sm px-12 py-4">Get in Touch</a>
+      </div>
+    </div>
+  </section>
+
+  <MarqueeBar />
+
+</BaseLayout>

@@ -1,0 +1,33 @@
+---
+export interface Props {
+  items?: string[];
+  variant?: 'green' | 'dark';
+}
+
+const {
+  items = ['Just Be Straight', 'ABDEDAS', 'New Drop', 'Train Hard', 'Move Fast', 'Be Straight'],
+  variant = 'green'
+} = Astro.props;
+
+const doubled = [...items, ...items, ...items, ...items];
+---
+
+<div class:list={[
+  'overflow-hidden py-3 relative',
+  variant === 'green' ? 'bg-brand-green' : 'bg-brand-gray-dark border-y border-white/5'
+]}>
+  <div class="flex animate-marquee whitespace-nowrap">
+    {doubled.map((item, i) => (
+      <span class:list={[
+        'font-display text-lg tracking-widest2 uppercase px-8 flex-shrink-0',
+        variant === 'green' ? 'text-brand-black' : 'text-white/30'
+      ]}>
+        {item}
+        <span class:list={[
+          'mx-6 text-sm',
+          variant === 'green' ? 'text-brand-black/40' : 'text-white/10'
+        ]}>✦</span>
+      </span>
+    ))}
+  </div>
+</div>

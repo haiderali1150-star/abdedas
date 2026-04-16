@@ -1,0 +1,109 @@
+---
+const shopLinks = [
+  { label: 'Performance Tees', href: '/shop#tees' },
+  { label: 'Hoodies', href: '/shop#hoodies' },
+  { label: 'Joggers', href: '/shop#joggers' },
+  { label: 'Shorts', href: '/shop#shorts' },
+  { label: 'Tracksuits', href: '/shop#tracksuits' },
+];
+
+const infoLinks = [
+  { label: 'About Us', href: '/about' },
+  { label: 'Lookbook', href: '/lookbook' },
+  { label: 'Contact', href: '/contact' },
+  { label: 'Sustainability', href: '/about#values' },
+  { label: 'Size Guide', href: '/contact#faq' },
+];
+
+const socialLinks = [
+  { label: 'Instagram', href: '#', icon: 'IG' },
+  { label: 'TikTok', href: '#', icon: 'TK' },
+  { label: 'YouTube', href: '#', icon: 'YT' },
+  { label: 'X', href: '#', icon: 'X' },
+];
+---
+
+<footer class="bg-brand-gray-dark border-t border-white/5 mt-0">
+
+  <!-- Top bar -->
+  <div class="border-b border-white/5 py-6">
+    <div class="mx-auto max-w-[1400px] px-6 lg:px-10 flex flex-col sm:flex-row items-center justify-between gap-4">
+      <p class="font-display text-brand-green text-xl tracking-widest2 uppercase">Free UK delivery over £60</p>
+      <div class="flex gap-6">
+        {socialLinks.map(s => (
+          <a href={s.href} class="w-9 h-9 rounded-full border border-white/20 flex items-center justify-center text-white/50 font-mono text-xs hover:border-brand-green hover:text-brand-green transition-all duration-200">
+            {s.icon}
+          </a>
+        ))}
+      </div>
+    </div>
+  </div>
+
+  <!-- Main footer -->
+  <div class="mx-auto max-w-[1400px] px-6 lg:px-10 py-16">
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10">
+
+      <!-- Brand col -->
+      <div class="lg:col-span-1">
+        <a href="/" class="block">
+          <span class="font-display text-4xl text-white tracking-widest2 uppercase hover:text-brand-green transition-colors duration-200">ABDEDAS</span>
+        </a>
+        <p class="mt-4 text-brand-green font-body text-sm tracking-widest uppercase">Just be straight.</p>
+        <p class="mt-4 text-white/40 font-body text-sm leading-relaxed">
+          Premium sportswear built for the next generation. Train harder. Move faster. Look straight.
+        </p>
+        <p class="mt-6 text-white/30 font-body text-xs">hello@abdedas.com</p>
+      </div>
+
+      <!-- Shop links -->
+      <div>
+        <h4 class="font-display text-white tracking-widest uppercase text-lg mb-5">Shop</h4>
+        <ul class="flex flex-col gap-3">
+          {shopLinks.map(link => (
+            <li>
+              <a href={link.href} class="text-white/40 hover:text-brand-green font-body text-sm tracking-wide transition-colors duration-200">{link.label}</a>
+            </li>
+          ))}
+        </ul>
+      </div>
+
+      <!-- Info links -->
+      <div>
+        <h4 class="font-display text-white tracking-widest uppercase text-lg mb-5">Info</h4>
+        <ul class="flex flex-col gap-3">
+          {infoLinks.map(link => (
+            <li>
+              <a href={link.href} class="text-white/40 hover:text-brand-green font-body text-sm tracking-wide transition-colors duration-200">{link.label}</a>
+            </li>
+          ))}
+        </ul>
+      </div>
+
+      <!-- Newsletter -->
+      <div>
+        <h4 class="font-display text-white tracking-widest uppercase text-lg mb-2">Stay Straight</h4>
+        <p class="text-white/40 font-body text-sm mb-5">Drop your email. Get early access, drops & looks.</p>
+        <form class="flex flex-col gap-3">
+          <input
+            type="email"
+            placeholder="your@email.com"
+            class="bg-brand-gray-light border border-white/10 px-4 py-3 text-white text-sm font-body placeholder:text-white/20 focus:outline-none focus:border-brand-green transition-colors duration-200"
+          />
+          <button type="submit" class="btn-primary w-full text-xs">Subscribe</button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- Bottom bar -->
+  <div class="border-t border-white/5 py-5">
+    <div class="mx-auto max-w-[1400px] px-6 lg:px-10 flex flex-col sm:flex-row items-center justify-between gap-3">
+      <p class="text-white/20 font-body text-xs">&copy; {new Date().getFullYear()} ABDEDAS. All rights reserved.</p>
+      <div class="flex gap-6">
+        <a href="#" class="text-white/20 hover:text-white/50 font-body text-xs transition-colors">Privacy</a>
+        <a href="#" class="text-white/20 hover:text-white/50 font-body text-xs transition-colors">Terms</a>
+        <a href="#" class="text-white/20 hover:text-white/50 font-body text-xs transition-colors">Returns</a>
+      </div>
+    </div>
+  </div>
+</footer>

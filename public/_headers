@@ -1,0 +1,24 @@
+# Security headers applied to every response
+/*
+  X-Frame-Options: DENY
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+  Permissions-Policy: camera=(), microphone=(), geolocation=()
+  X-XSS-Protection: 1; mode=block
+  Cache-Control: public, max-age=0, must-revalidate
+
+# Hashed Astro assets — cache forever (content-hash = safe to immutable)
+/_astro/*
+  Cache-Control: public, max-age=31536000, immutable
+
+# Images — 7-day cache with stale-while-revalidate
+/images/*
+  Cache-Control: public, max-age=604800, stale-while-revalidate=86400
+
+# Static assets
+/favicon.ico
+  Cache-Control: public, max-age=86400
+/favicon.svg
+  Cache-Control: public, max-age=86400
+/robots.txt
+  Cache-Control: public, max-age=86400

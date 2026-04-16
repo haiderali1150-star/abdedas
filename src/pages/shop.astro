@@ -1,0 +1,214 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import ProductCard from '../components/ProductCard.astro';
+import MarqueeBar from '../components/MarqueeBar.astro';
+import NewsletterSection from '../components/NewsletterSection.astro';
+
+const categories = [
+  { id: 'all', label: 'All Products' },
+  { id: 'tees', label: 'Performance Tees' },
+  { id: 'hoodies', label: 'Hoodies' },
+  { id: 'joggers', label: 'Joggers' },
+  { id: 'shorts', label: 'Shorts' },
+  { id: 'tracksuits', label: 'Tracksuits' },
+];
+
+const products = [
+  // Tees
+  { name: 'Velocity Performance Tee', category: 'Performance T-Shirts', catId: 'tees', price: 28, image: '/images/product-tee-1.webp', badge: 'Best Seller' },
+  { name: 'Core Mesh Training Tee', category: 'Performance T-Shirts', catId: 'tees', price: 32, image: '/images/product-tee-2.webp' },
+  { name: 'Strike Longline Tee', category: 'Performance T-Shirts', catId: 'tees', price: 26, image: '/images/product-tee-3.webp', badge: 'New' },
+  { name: 'Flux Lightweight Tee', category: 'Performance T-Shirts', catId: 'tees', price: 34, image: '/images/product-tee-1.webp' },
+  // Hoodies
+  { name: 'Apex Training Hoodie', category: 'Hoodies', catId: 'hoodies', price: 55, image: '/images/product-hoodie-1.webp', badge: 'New Drop' },
+  { name: 'Block Zip-Up Hoodie', category: 'Hoodies', catId: 'hoodies', price: 62, image: '/images/product-hoodie-2.webp' },
+  { name: 'Oversized Street Hoodie', category: 'Hoodies', catId: 'hoodies', price: 68, image: '/images/product-hoodie-1.webp' },
+  // Joggers
+  { name: 'Sprint Joggers', category: 'Joggers', catId: 'joggers', price: 46, image: '/images/product-jogger-1.webp' },
+  { name: 'Tapered Fit Joggers', category: 'Joggers', catId: 'joggers', price: 52, image: '/images/product-jogger-2.webp', badge: 'Best Seller' },
+  { name: 'Tech Fleece Joggers', category: 'Joggers', catId: 'joggers', price: 58, image: '/images/product-jogger-1.webp', badge: 'New' },
+  // Shorts
+  { name: 'Strike Training Shorts', category: 'Shorts', catId: 'shorts', price: 28, image: '/images/product-shorts-1.webp' },
+  { name: 'Speed 5" Shorts', category: 'Shorts', catId: 'shorts', price: 32, image: '/images/product-shorts-2.webp' },
+  { name: 'Woven Running Shorts', category: 'Shorts', catId: 'shorts', price: 38, image: '/images/product-shorts-1.webp', badge: 'New' },
+  // Tracksuits
+  { name: 'Edge Full Tracksuit', category: 'Tracksuits', catId: 'tracksuits', price: 98, image: '/images/product-tracksuit-1.webp', badge: 'Featured' },
+  { name: 'Straight Set Tracksuit', category: 'Tracksuits', catId: 'tracksuits', price: 112, image: '/images/product-tracksuit-2.webp', badge: 'New Drop' },
+  { name: 'Pro Series Tracksuit', category: 'Tracksuits', catId: 'tracksuits', price: 118, image: '/images/product-tracksuit-1.webp' },
+];
+---
+
+<BaseLayout title="Shop — Premium Sportswear" description="Shop ABDEDAS sportswear — Performance Tees, Hoodies, Joggers, Shorts and Tracksuits in GBP.">
+
+  <!-- PAGE HEADER -->
+  <section class="pt-32 pb-12 px-6 bg-brand-black relative overflow-hidden">
+    <div class="absolute inset-0 opacity-5">
+      <div class="absolute top-0 right-0 w-96 h-96 rounded-full bg-brand-blue blur-[150px]"></div>
+    </div>
+    <div class="mx-auto max-w-[1400px] relative">
+      <p class="section-label">ABDEDAS Store</p>
+      <h1 class="font-display text-white text-7xl sm:text-9xl tracking-wide uppercase leading-none">
+        Shop the <span class="gradient-text">Drop</span>
+      </h1>
+      <p class="mt-4 text-white/40 font-body text-base max-w-lg">
+        {products.length} products. All built for movement. All priced straight.
+      </p>
+    </div>
+  </section>
+
+  <MarqueeBar />
+
+  <!-- SHOP BODY -->
+  <section class="bg-brand-black px-6 py-12">
+    <div class="mx-auto max-w-[1400px]">
+      <div class="flex flex-col lg:flex-row gap-10">
+
+        <!-- SIDEBAR / FILTERS -->
+        <aside class="lg:w-56 flex-shrink-0">
+          <div class="lg:sticky lg:top-24 space-y-8">
+            <!-- Categories -->
+            <div>
+              <h3 class="font-mono text-white/30 text-[10px] tracking-widest uppercase mb-4">Categories</h3>
+              <ul id="category-list" class="flex flex-row lg:flex-col gap-2 flex-wrap">
+                {categories.map(cat => (
+                  <li>
+                    <button
+                      data-cat={cat.id}
+                      class:list={[
+                        'category-btn font-body text-sm font-medium tracking-wide px-4 py-2 border transition-all duration-200 w-full text-left',
+                        cat.id === 'all'
+                          ? 'border-brand-green text-brand-green bg-brand-green/5'
+                          : 'border-white/10 text-white/40 hover:border-white/30 hover:text-white'
+                      ]}
+                    >
+                      {cat.label}
+                    </button>
+                  </li>
+                ))}
+              </ul>
+            </div>
+
+            <!-- Sort -->
+            <div>
+              <h3 class="font-mono text-white/30 text-[10px] tracking-widest uppercase mb-4">Sort By</h3>
+              <select id="sort-select" class="w-full bg-brand-gray-mid border border-white/10 text-white/60 font-body text-sm px-4 py-3 focus:outline-none focus:border-brand-green transition-colors cursor-pointer">
+                <option value="default">Featured</option>
+                <option value="price-asc">Price: Low to High</option>
+                <option value="price-desc">Price: High to Low</option>
+                <option value="new">Newest First</option>
+              </select>
+            </div>
+
+            <!-- Price range (visual only) -->
+            <div>
+              <h3 class="font-mono text-white/30 text-[10px] tracking-widest uppercase mb-4">Price Range</h3>
+              <div class="space-y-2">
+                {[
+                  { label: 'Under £30', id: 'u30' },
+                  { label: '£30 – £60', id: '30-60' },
+                  { label: '£60 – £100', id: '60-100' },
+                  { label: 'Over £100', id: 'o100' },
+                ].map(range => (
+                  <label class="flex items-center gap-3 cursor-pointer group">
+                    <input type="checkbox" class="accent-brand-green w-3.5 h-3.5" />
+                    <span class="text-white/40 group-hover:text-white font-body text-sm transition-colors">{range.label}</span>
+                  </label>
+                ))}
+              </div>
+            </div>
+          </div>
+        </aside>
+
+        <!-- PRODUCT GRID -->
+        <div class="flex-1">
+          <!-- Results bar -->
+          <div class="flex items-center justify-between mb-6 pb-4 border-b border-white/5">
+            <p class="text-white/30 font-mono text-xs tracking-wide">
+              <span id="product-count">{products.length}</span> Products
+            </p>
+            <div class="flex items-center gap-2">
+              <button class="grid-toggle w-8 h-8 border border-white/10 hover:border-brand-green flex items-center justify-center transition-colors" data-cols="4" title="4 columns">
+                <svg class="w-3.5 h-3.5 text-white/40" fill="currentColor" viewBox="0 0 16 16">
+                  <rect x="0" y="0" width="3" height="3"/><rect x="5" y="0" width="3" height="3"/><rect x="10" y="0" width="3" height="3"/><rect x="13" y="0" width="3" height="3"/>
+                  <rect x="0" y="5" width="3" height="3"/><rect x="5" y="5" width="3" height="3"/><rect x="10" y="5" width="3" height="3"/><rect x="13" y="5" width="3" height="3"/>
+                </svg>
+              </button>
+              <button class="grid-toggle w-8 h-8 border border-brand-green flex items-center justify-center transition-colors" data-cols="2" title="2 columns">
+                <svg class="w-3.5 h-3.5 text-brand-green" fill="currentColor" viewBox="0 0 16 16">
+                  <rect x="0" y="0" width="6" height="6"/><rect x="10" y="0" width="6" height="6"/>
+                  <rect x="0" y="10" width="6" height="6"/><rect x="10" y="10" width="6" height="6"/>
+                </svg>
+              </button>
+            </div>
+          </div>
+
+          <div id="product-grid" class="grid grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4">
+            {products.map(product => (
+              <div class="product-item" data-cat={product.catId} data-price={product.price}>
+                <ProductCard
+                  name={product.name}
+                  category={product.category}
+                  price={product.price}
+                  image={product.image}
+                  badge={product.badge}
+                />
+              </div>
+            ))}
+          </div>
+
+          <!-- Empty state (hidden by default) -->
+          <div id="empty-state" class="hidden text-center py-24">
+            <p class="font-display text-white/20 text-5xl tracking-wide uppercase">No products found</p>
+            <button data-cat="all" class="category-btn btn-outline text-sm mt-6">Clear Filter</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <NewsletterSection />
+
+</BaseLayout>
+
+<script>
+  const categoryBtns = document.querySelectorAll('.category-btn[data-cat]');
+  const productItems = document.querySelectorAll('.product-item');
+  const productCount = document.getElementById('product-count');
+  const emptyState = document.getElementById('empty-state');
+  const productGrid = document.getElementById('product-grid');
+
+  let currentCat = 'all';
+
+  function filterProducts(cat: string) {
+    currentCat = cat;
+    let visible = 0;
+    productItems.forEach(item => {
+      const el = item as HTMLElement;
+      const itemCat = el.dataset.cat;
+      if (cat === 'all' || itemCat === cat) {
+        el.style.display = '';
+        visible++;
+      } else {
+        el.style.display = 'none';
+      }
+    });
+    if (productCount) productCount.textContent = String(visible);
+    if (emptyState && productGrid) {
+      emptyState.classList.toggle('hidden', visible > 0);
+      productGrid.classList.toggle('hidden', visible === 0);
+    }
+  }
+
+  categoryBtns.forEach(btn => {
+    btn.addEventListener('click', () => {
+      const cat = (btn as HTMLElement).dataset.cat || 'all';
+      filterProducts(cat);
+      categoryBtns.forEach(b => {
+        b.classList.remove('border-brand-green', 'text-brand-green', 'bg-brand-green/5');
+        b.classList.add('border-white/10', 'text-white/40');
+      });
+      btn.classList.add('border-brand-green', 'text-brand-green', 'bg-brand-green/5');
+      btn.classList.remove('border-white/10', 'text-white/40');
+    });
+  });
+</script>
